@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="2026–2027 个人人生与职业全景单文件交互图谱：12 种全球与中国人生职业模型、5 条无需裸辞的 60 天支线、财务跑道测算器与 76 条实测博客播客资料库。" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563eb'/><circle cx='12' cy='14' r='6' fill='none' stroke='%23fff' stroke-width='2'/><circle cx='20' cy='14' r='6' fill='none' stroke='%2393c5fd' stroke-width='2'/><circle cx='16' cy='20' r='5' fill='none' stroke='%23fbbf24' stroke-width='2'/></svg>" />
+<title>2026–2027 个人人生与职业全景单文件图谱</title>
+<style>
+  :root {
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif);
+    color: var(--foreground, #18181b);
+    line-height: 1.5;
+  }
+  body.standalone {
+    background: var(--background);
+    padding: 20px 16px 40px;
+  }
+  body.standalone .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .standalone-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+  body.standalone .standalone-bar {
+    display: flex;
+  }
+  .standalone-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* KPI Strip */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 580px) {
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .kpi-card {
+    background: var(--card, #ffffff);
+    border: 1px solid var(--border, #e4e4e7);
+    border-radius: var(--radius, 10px);
+    padding: 12px 14px;
+  }
+  .kpi-num {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+    color: var(--foreground, #18181b);
+  }
+  .kpi-label {
+    font-size: 11.5px;
+    color: var(--muted-foreground, #71717a);
+    margin-top: 3px;
+  }
+
+  /* 5-Tab Nav */
+  .nav-bar {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    background: var(--card, #ffffff);
+    border: 1px solid var(--border, #e4e4e7);
+    border-radius: var(--radius, 10px);
+    padding: 6px;
+  }
+  @media (max-width: 600px) {
+    .nav-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .nav-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted-foreground, #71717a);
+    border-radius: 7px;
+    padding: 7px 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: center;
+    white-space: nowrap;
+    transition: all 0.14s ease;
+  }
+  .nav-btn:hover {
+    color: var(--foreground, #18181b);
+    background: var(--secondary, #f4f4f5);
+  }
+  .nav-btn.active {
+    background: var(--primary, #2563eb);
+    color: var(--primary-foreground, #ffffff);
+  }
+
+  .panel { display: none; flex-direction: column; gap: 14px; }
+  .panel.active { display: flex; }
+
+  .box {
+    background: var(--card, #ffffff);
+    border: 1px solid var(--border, #e4e4e7);
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+  }
+  .sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .sec-title { font-size: 14px; font-weight: 600; margin: 0; }
+  .sec-sub { font-size: 12px; color: var(--muted-foreground, #71717a); margin: 0; }
+
+  .svg-scroll { width: 100%; overflow-x: auto; }
+  svg.venn-svg { width: 100%; min-width: 560px; height: 238px; display: block; }
+  svg.matrix-svg { width: 100%; min-width: 560px; height: 350px; display: block; user-select: none; }
+  svg.road-svg { width: 100%; min-width: 580px; height: 274px; display: block; }
+  svg.bar-svg { width: 100%; min-width: 480px; height: 138px; display: block; }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 8px;
+    font-size: 11.5px;
+    color: var(--muted-foreground, #71717a);
+  }
+  .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+  .node-g { cursor: pointer; }
+  .node-g .halo { opacity: 0; transition: opacity 0.14s ease; }
+  .node-g:hover .halo, .node-g.active .halo { opacity: 0.24; }
+  .node-g.active .core { stroke: var(--foreground, #18181b); stroke-width: 2.2px; }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .pill-btn {
+    border: 1px solid var(--border, #e4e4e7);
+    background: var(--secondary, #f4f4f5);
+    color: var(--secondary-foreground, #27272a);
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-size: 11.5px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .pill-btn:hover { border-color: var(--primary, #2563eb); }
+  .pill-btn.active {
+    background: var(--primary, #2563eb);
+    color: var(--primary-foreground, #ffffff);
+    border-color: var(--primary, #2563eb);
+  }
+
+  .inspector {
+    margin-top: 12px;
+    background: var(--secondary, #f4f4f5);
+    border: 1px solid var(--border, #e4e4e7);
+    border-radius: var(--radius, 10px);
+    padding: 14px;
+  }
+  .ins-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .ins-title { font-size: 14.5px; font-weight: 600; margin: 0; }
+  .meters {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  @media (max-width: 560px) {
+    .meters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .meter {
+    background: var(--card, #ffffff);
+    border: 1px solid var(--border, #e4e4e7);
+    border-radius: 7px;
+    padding: 7px 9px;
+  }
+  .meter-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted-foreground, #71717a);
+    margin-bottom: 5px;
+  }
+  .meter-val {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+    font-weight: 600;
+    color: var(--foreground, #18181b);
+  }
+  .track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--secondary, #e4e4e7);
+    overflow: hidden;
+  }
+  .fill { height: 100%; border-radius: 999px; }
+
+  .ins-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  @media (max-width: 560px) {
+    .ins-grid { grid-template-columns: 1fr; }
+  }
+  .mini {
+    background: var(--card, #ffffff);
+    border: 1px solid var(--border, #e4e4e7);
+    border-radius: 8px;
+    padding: 9px 11px;
+  }
+  .mini-k { font-size: 11px; font-weight: 600; color: var(--muted-foreground, #71717a); margin-bottom: 3px; }
+  .mini-v { font-size: 12px; color: var(--foreground, #18181b); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .chip-lbl { font-size: 11.5px; color: var(--muted-foreground, #71717a); }
+  a.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    text-decoration: none;
+    background: var(--accent-surface, rgba(37, 99, 235, 0.1));
+    color: var(--info, #2563eb);
+    border: 1px solid var(--border, #dbeafe);
+  }
+  a.chip:hover { text-decoration: underline; }
+
+  /* Full 12-Model Comparison Table */
+  .table-wrap { width: 100%; overflow-x: auto; }
+  table.cmp-table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  table.cmp-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted-foreground, #71717a);
+    border-bottom: 1px solid var(--border, #e4e4e7);
+    padding: 8px 8px;
+    white-space: nowrap;
+  }
+  table.cmp-table td {
+    border-bottom: 1px solid var(--border, #e4e4e7);
+    padding: 9px 8px;
+    vertical-align: top;
+    color: var(--foreground, #18181b);
+  }
+  table.cmp-table tr:hover td {
+    background: var(--secondary, #f4f4f5);
+  }
+  .mono-badge {
+    display: inline-block;
+    font-family: var(--font-mono, monospace);
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--secondary, #f4f4f5);
+    border: 1px solid var(--border, #e4e4e7);
+  }
+  .row-jump {
+    border: 1px solid var(--border, #e4e4e7);
+    background: var(--card, #ffffff);
+    color: var(--info, #2563eb);
+    border-radius: 6px;
+    padding: 3px 7px;
+    font-size: 11px;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+
+  /* Odyssey + Runway Calculator */
+  .ody-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 600px) {
+    .ody-grid { grid-template-columns: 1fr; }
+  }
+  .ody-card {
+    background: var(--secondary, #f4f4f5);
+    border: 1px solid var(--border, #e4e4e7);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ody-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    width: fit-content;
+  }
+  .ody-title { font-size: 13px; font-weight: 600; margin: 0; }
+  .ody-desc { font-size: 12px; color: var(--muted-foreground, #52525b); margin: 0; }
+  .ody-bars { display: flex; flex-direction: column; gap: 5px; margin-top: 2px; }
+  .ody-brow { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted-foreground, #71717a); }
+  .ody-blbl { width: 52px; flex-shrink: 0; }
+  .ody-btrk { flex: 1; height: 6px; border-radius: 999px; background: var(--card, #ffffff); overflow: hidden; }
+  .ody-bval { width: 24px; text-align: right; font-family: var(--font-mono, monospace); color: var(--foreground, #18181b); }
+
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 600px) {
+    .calc-grid { grid-template-columns: 1fr; }
+  }
+  .calc-inputs { display: flex; flex-direction: column; gap: 10px; }
+  .slider-row {
+    background: var(--secondary, #f4f4f5);
+    border: 1px solid var(--border, #e4e4e7);
+    border-radius: 8px;
+    padding: 9px 11px;
+  }
+  .slider-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 5px;
+  }
+  .slider-row input[type="range"] { width: 100%; accent-color: var(--primary, #2563eb); }
+  .calc-out {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    align-content: start;
+  }
+  .out-box {
+    background: var(--secondary, #f4f4f5);
+    border: 1px solid var(--border, #e4e4e7);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .out-num {
+    font-size: 18px;
+    font-weight: 700;
+    font-family: var(--font-mono, monospace);
+    color: var(--foreground, #18181b);
+  }
+  .out-lbl { font-size: 11px; color: var(--muted-foreground, #71717a); margin-top: 2px; }
+
+  .track-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .chk-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--secondary, #f4f4f5);
+    border: 1px solid var(--border, #e4e4e7);
+    cursor: pointer;
+    user-select: none;
+  }
+  .chk-pill input { accent-color: var(--primary, #2563eb); margin: 0; }
+
+  /* Resource Atlas */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; align-items: center; }
+  .search-inp {
+    flex: 1 1 200px;
+    min-width: 150px;
+    padding: 6px 10px;
+    font-size: 12.5px;
+    border-radius: 8px;
+    border: 1px solid var(--border, #e4e4e7);
+    background: var(--secondary, #f4f4f5);
+    color: var(--foreground, #18181b);
+    font-family: inherit;
+    outline: none;
+  }
+  .search-inp:focus { border-color: var(--ring, #2563eb); }
+  .act-btn {
+    border: 1px solid var(--border, #e4e4e7);
+    background: var(--secondary, #f4f4f5);
+    color: var(--foreground, #18181b);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .act-btn:hover { border-color: var(--primary, #2563eb); }
+  .res-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    max-height: 500px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  @media (max-width: 580px) {
+    .res-grid { grid-template-columns: 1fr; }
+  }
+  .res-card {
+    border: 1px solid var(--border, #e4e4e7);
+    border-radius: 8px;
+    padding: 11px 12px;
+    background: var(--secondary, #f8fafc);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .res-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+  .res-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--foreground, #18181b);
+    text-decoration: none;
+    flex: 1;
+  }
+  .res-title:hover { color: var(--info, #2563eb); text-decoration: underline; }
+  .res-meta { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .res-tag {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: var(--card, #ffffff);
+    border: 1px solid var(--border, #e4e4e7);
+    color: var(--muted-foreground, #52525b);
+  }
+  .res-tag.exa {
+    border-style: dashed;
+    color: var(--warning, #d97706);
+  }
+  .star-btn {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+    line-height: 1;
+    color: var(--muted-foreground, #71717a);
+  }
+  .star-btn.on { color: var(--warning, #f59e0b); }
+  .res-desc { font-size: 11.5px; color: var(--muted-foreground, #52525b); margin: 0; }
+  .copy-fallback {
+    display: none;
+    margin-top: 8px;
+    gap: 6px;
+    flex-direction: column;
+  }
+  .copy-fallback.show { display: flex; }
+  .copy-fallback textarea {
+    width: 100%;
+    height: 76px;
+    font-size: 11.5px;
+    font-family: var(--font-mono, monospace);
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border, #e4e4e7);
+    background: var(--secondary, #f4f4f5);
+    color: var(--foreground, #18181b);
+  }
+
+  /* 7-Day Starter Track */
+  .prog-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .prog-track {
+    flex: 1;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--secondary, #f4f4f5);
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    background: var(--success, #10b981);
+    transition: width 0.2s ease;
+  }
+  .day-list { display: flex; flex-direction: column; gap: 9px; }
+  .day-row {
+    display: grid;
+    grid-template-columns: 74px 1fr;
+    gap: 10px;
+    align-items: start;
+    background: var(--secondary, #f4f4f5);
+    border: 1px solid var(--border, #e4e4e7);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .day-row.done { opacity: 0.76; }
+  .day-chk {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    font-family: var(--font-mono, monospace);
+    padding: 4px 7px;
+    border-radius: 6px;
+    background: var(--card, #ffffff);
+    border: 1px solid var(--border, #e4e4e7);
+    cursor: pointer;
+    user-select: none;
+  }
+  .day-chk input { accent-color: var(--success, #10b981); margin: 0; }
+  .day-title { font-size: 13px; font-weight: 600; margin: 0 0 4px 0; }
+  .day-note { font-size: 12px; color: var(--muted-foreground, #52525b); margin: 0 0 7px 0; }
+  .footer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border, #e4e4e7);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="standalone-bar">
+    <h1 class="standalone-title">2026–2027 个人人生与职业全景图谱</h1>
+    <button class="act-btn" id="themeBtn" type="button">切换深/浅主题</button>
+  </div>
+
+  <!-- Top KPI Strip -->
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-num">3 重</div>
+      <div class="kpi-label">非对称职业交叉底牌</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num">12 种</div>
+      <div class="kpi-label">全球与中国职业模型</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num">5 条</div>
+      <div class="kpi-label">60 天无需裸辞支线</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num" id="kpiTotal">76 条</div>
+      <div class="kpi-label">全球/中国博客与播客</div>
+    </div>
+  </div>
+
+  <!-- 5-Tab Navigation -->
+  <div class="nav-bar" id="navBar">
+    <button class="nav-btn active" data-tab="overview">1. 底牌与象限</button>
+    <button class="nav-btn" data-tab="table">2. 12 模型全表</button>
+    <button class="nav-btn" data-tab="roadmap">3. 60天与跑道</button>
+    <button class="nav-btn" data-tab="atlas">4. 76 条资料库</button>
+    <button class="nav-btn" data-tab="starter">5. 7 日清单</button>
+  </div>
+
+  <!-- TAB 1: DNA + 12-MODEL QUADRANT -->
+  <div class="panel active" id="panel-overview">
+    <div class="box">
+      <div class="sec-head">
+        <h2 class="sec-title">你的三重非对称能力交叉图（为什么你不必锁死在单一岗位）</h2>
+        <p class="sec-sub">基于公开开源项目与跨界能力轨迹提炼 · 零个人隐私</p>
+      </div>
+      <div class="svg-scroll">
+        <svg class="venn-svg" viewBox="0 0 680 238" role="img" aria-label="三重非对称能力交叉图">
+          <circle cx="282" cy="86" r="66" fill="var(--chart-1, #2563eb)" fill-opacity="0.14" stroke="var(--chart-1, #2563eb)" stroke-width="1.5" />
+          <circle cx="398" cy="86" r="66" fill="var(--chart-2, #10b981)" fill-opacity="0.14" stroke="var(--chart-2, #10b981)" stroke-width="1.5" />
+          <circle cx="340" cy="134" r="56" fill="var(--chart-3, #f59e0b)" fill-opacity="0.14" stroke="var(--chart-3, #f59e0b)" stroke-width="1.5" />
+
+          <text x="12" y="42" font-size="12" font-weight="700" fill="var(--chart-1, #2563eb)">① 垂直实体产业深度</text>
+          <text x="12" y="60" font-size="11" fill="var(--muted-foreground, #71717a)">2D 纸样 · 3D 仿真 · 工艺数字化</text>
+          <text x="12" y="78" font-size="10.5" fill="var(--foreground, #18181b)">check-garment / clo3d-mcp</text>
+          <text x="12" y="95" font-size="10.5" fill="var(--foreground, #18181b)">atelier-lite-viewer / fashioncraft</text>
+          <line x1="186" y1="74" x2="214" y2="78" stroke="var(--chart-1, #2563eb)" stroke-dasharray="3 2" />
+
+          <text x="668" y="42" text-anchor="end" font-size="12" font-weight="700" fill="var(--chart-2, #10b981)">② AI Agent 工具链工程</text>
+          <text x="668" y="60" text-anchor="end" font-size="11" fill="var(--muted-foreground, #71717a)">Harness · MCP · 轻量 CLI · Eval</text>
+          <text x="668" y="78" text-anchor="end" font-size="10.5" fill="var(--foreground, #18181b)">pi-unkillable / pi-mcp-breaker</text>
+          <text x="668" y="95" text-anchor="end" font-size="10.5" fill="var(--foreground, #18181b)">atelier-gate / agent-harness-verifier</text>
+          <line x1="494" y1="74" x2="466" y2="78" stroke="var(--chart-2, #10b981)" stroke-dasharray="3 2" />
+
+          <text x="340" y="211" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-3, #f59e0b)">③ 硬核拆解与公共表达</text>
+          <text x="340" y="229" text-anchor="middle" font-size="11" fill="var(--muted-foreground, #71717a)">开源项目实测拆解 · 行业踩坑复盘 · 可视化图解输出</text>
+          <line x1="340" y1="190" x2="340" y2="198" stroke="var(--chart-3, #f59e0b)" stroke-dasharray="3 2" />
+
+          <rect x="254" y="80" width="172" height="46" rx="8" fill="var(--card, #ffffff)" stroke="var(--primary, #2563eb)" stroke-width="1.5" />
+          <text x="340" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--primary, #2563eb)">稀缺交叉红利区</text>
+          <text x="340" y="117" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground, #71717a)">产业懂行 × 工具自研 × 自带流量</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="sec-head">
+        <h2 class="sec-title">12 种全球与中国人生职业模型：自主权 × 底牌复用度</h2>
+        <p class="sec-sub">点选气泡或按钮查看 4 维评分、真实代价、中美样本与直达链接</p>
+      </div>
+      <div class="legend">
+        <span class="leg-item"><span class="dot" style="background:var(--chart-1,#2563eb)"></span>工具 / 研究 / 创作复利</span>
+        <span class="leg-item"><span class="dot" style="background:var(--chart-2,#10b981)"></span>组合 / 远程 / 会员制</span>
+        <span class="leg-item"><span class="dot" style="background:var(--chart-3,#f59e0b)"></span>产业深耕 / 分时顾问</span>
+        <span class="leg-item"><span class="dot" style="background:var(--chart-4,#8b5cf6)"></span>实体品牌 / 收购 / 重构生活</span>
+      </div>
+      <div class="svg-scroll">
+        <svg id="matrixSvg" class="matrix-svg" viewBox="0 0 680 350" role="img" aria-label="12种人生职业模型象限图"></svg>
+      </div>
+      <div class="pill-row" id="modelPills"></div>
+      <div class="inspector" id="modelInspector"></div>
+    </div>
+  </div>
+
+  <!-- TAB 2: FULL 12-MODEL COMPARISON TABLE -->
+  <div class="panel" id="panel-table">
+    <div class="box">
+      <div class="sec-head">
+        <h2 class="sec-title">12 种人生职业模型全维对照表（全球 vs 中国）</h2>
+        <p class="sec-sub">按类别筛选或点击「去象限看详情」跳转联动</p>
+      </div>
+      <div class="pill-row" id="tableFilters" style="margin-top:0;margin-bottom:10px;"></div>
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>职业模型</th>
+              <th>核心机制</th>
+              <th>真实代价（反面）</th>
+              <th>全球 vs 中国代表</th>
+              <th>自主/复用</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="cmpTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: 60-DAY EXPERIMENTS + ODYSSEY + RUNWAY CALCULATOR -->
+  <div class="panel" id="panel-roadmap">
+    <div class="box">
+      <div class="sec-head">
+        <h2 class="sec-title">未来 60 天无需裸辞的 5 条可撤销支线（Week 1 → Week 8）</h2>
+        <p class="sec-sub">每条支线均配明确验收信号与止损门，可在下方勾选你想先试的支线</p>
+      </div>
+      <div class="svg-scroll">
+        <svg class="road-svg" viewBox="0 0 680 274" role="img" aria-label="60天5条可撤销支线实验时间线">
+          <text x="155" y="18" font-size="11" font-weight="600" fill="var(--muted-foreground,#71717a)">Week 1–2（最小封装）</text>
+          <text x="325" y="18" font-size="11" font-weight="600" fill="var(--muted-foreground,#71717a)">Week 3–5（公开试探）</text>
+          <text x="515" y="18" font-size="11" font-weight="600" fill="var(--muted-foreground,#71717a)">Week 6–8（留存/付费验真）</text>
+
+          <line x1="150" y1="26" x2="150" y2="264" stroke="var(--border,#e4e4e7)" />
+          <line x1="320" y1="26" x2="320" y2="264" stroke="var(--border,#e4e4e7)" stroke-dasharray="3 3" />
+          <line x1="510" y1="26" x2="510" y2="264" stroke="var(--border,#e4e4e7)" stroke-dasharray="3 3" />
+
+          <text x="6" y="54" font-size="11.5" font-weight="600" fill="var(--foreground,#18181b)">A. 轻量 3D/纸样 CLI</text>
+          <text x="6" y="69" font-size="10" fill="var(--muted-foreground,#71717a)">check-garment / 展量</text>
+          <rect x="156" y="38" width="156" height="32" rx="6" fill="var(--chart-1,#2563eb)" fill-opacity="0.18" stroke="var(--chart-1,#2563eb)" />
+          <text x="234" y="58" text-anchor="middle" font-size="10.5" fill="var(--foreground,#18181b)">录 3 分钟 CLI 实测演示</text>
+          <rect x="326" y="38" width="176" height="32" rx="6" fill="var(--chart-1,#2563eb)" fill-opacity="0.18" stroke="var(--chart-1,#2563eb)" />
+          <text x="414" y="58" text-anchor="middle" font-size="10.5" fill="var(--foreground,#18181b)">发 CLO-SET / Reddit / 小红书</text>
+          <rect x="516" y="38" width="158" height="32" rx="6" fill="var(--chart-1,#2563eb)" fill-opacity="0.30" stroke="var(--chart-1,#2563eb)" />
+          <text x="595" y="58" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--foreground,#18181b)">达标: ≥10 陌生付费意向</text>
+
+          <text x="6" y="102" font-size="11.5" font-weight="600" fill="var(--foreground,#18181b)">B. pi-* 英文开源名片</text>
+          <text x="6" y="117" font-size="10" fill="var(--muted-foreground,#71717a)">打开海外远程/出海门</text>
+          <rect x="156" y="86" width="156" height="32" rx="6" fill="var(--chart-2,#10b981)" fill-opacity="0.18" stroke="var(--chart-2,#10b981)" />
+          <text x="234" y="106" text-anchor="middle" font-size="10.5" fill="var(--foreground,#18181b)">整理英文 README+基准</text>
+          <rect x="326" y="86" width="176" height="32" rx="6" fill="var(--chart-2,#10b981)" fill-opacity="0.18" stroke="var(--chart-2,#10b981)" />
+          <text x="414" y="106" text-anchor="middle" font-size="10.5" fill="var(--foreground,#18181b)">投 Hacker News / X / 社区</text>
+          <rect x="516" y="86" width="158" height="32" rx="6" fill="var(--chart-2,#10b981)" fill-opacity="0.30" stroke="var(--chart-2,#10b981)" />
+          <text x="595" y="106" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--foreground,#18181b)">达标: ≥3 海外同行建联</text>
+
+          <text x="6" y="150" font-size="11.5" font-weight="600" fill="var(--foreground,#18181b)">C. 产业×AI 双线内容</text>
+          <text x="6" y="165" font-size="10" fill="var(--muted-foreground,#71717a)">小红书/公众号差异化</text>
+          <rect x="156" y="134" width="156" height="32" rx="6" fill="var(--chart-3,#f59e0b)" fill-opacity="0.18" stroke="var(--chart-3,#f59e0b)" />
+          <text x="234" y="154" text-anchor="middle" font-size="10.5" fill="var(--foreground,#18181b)">写 3 篇工厂 AI 踩坑实录</text>
+          <rect x="326" y="134" width="176" height="32" rx="6" fill="var(--chart-3,#f59e0b)" fill-opacity="0.18" stroke="var(--chart-3,#f59e0b)" />
+          <text x="414" y="154" text-anchor="middle" font-size="10.5" fill="var(--foreground,#18181b)">叠加 GitHub 高星拆伪系列</text>
+          <rect x="516" y="134" width="158" height="32" rx="6" fill="var(--chart-3,#f59e0b)" fill-opacity="0.30" stroke="var(--chart-3,#f59e0b)" />
+          <text x="595" y="154" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--foreground,#18181b)">达标: 精准行业咨询私信</text>
+
+          <text x="6" y="198" font-size="11.5" font-weight="600" fill="var(--foreground,#18181b)">D. 外部 2h 付费诊断</text>
+          <text x="6" y="213" font-size="10" fill="var(--muted-foreground,#71717a)">验证脱离公司定价权</text>
+          <rect x="156" y="182" width="156" height="32" rx="6" fill="var(--chart-4,#8b5cf6)" fill-opacity="0.18" stroke="var(--chart-4,#8b5cf6)" />
+          <text x="234" y="202" text-anchor="middle" font-size="10.5" fill="var(--foreground,#18181b)">定清楚 1 页诊断菜单</text>
+          <rect x="326" y="182" width="176" height="32" rx="6" fill="var(--chart-4,#8b5cf6)" fill-opacity="0.18" stroke="var(--chart-4,#8b5cf6)" />
+          <text x="414" y="202" text-anchor="middle" font-size="10.5" fill="var(--foreground,#18181b)">接触独立版师/中小 AI 队</text>
+          <rect x="516" y="182" width="158" height="32" rx="6" fill="var(--chart-4,#8b5cf6)" fill-opacity="0.30" stroke="var(--chart-4,#8b5cf6)" />
+          <text x="595" y="202" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--foreground,#18181b)">达标: 跑通首笔外部收款</text>
+
+          <text x="6" y="246" font-size="11.5" font-weight="600" fill="var(--foreground,#18181b)">E. 财务跑道+三版原型</text>
+          <text x="6" y="261" font-size="10" fill="var(--muted-foreground,#71717a)">Stanford Odyssey 法</text>
+          <rect x="156" y="230" width="156" height="32" rx="6" fill="var(--chart-5,#ec4899)" fill-opacity="0.18" stroke="var(--chart-5,#ec4899)" />
+          <text x="234" y="250" text-anchor="middle" font-size="10.5" fill="var(--foreground,#18181b)">算清 18 个月离场底线</text>
+          <rect x="326" y="230" width="176" height="32" rx="6" fill="var(--chart-5,#ec4899)" fill-opacity="0.18" stroke="var(--chart-5,#ec4899)" />
+          <text x="414" y="250" text-anchor="middle" font-size="10.5" fill="var(--foreground,#18181b)">访谈 3 位不同活法同行</text>
+          <rect x="516" y="230" width="158" height="32" rx="6" fill="var(--chart-5,#ec4899)" fill-opacity="0.30" stroke="var(--chart-5,#ec4899)" />
+          <text x="595" y="250" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--foreground,#18181b)">达标: 排定 2027 优先级</text>
+        </svg>
+      </div>
+      <div class="track-checks" id="trackChecks"></div>
+    </div>
+
+    <div class="box">
+      <div class="sec-head">
+        <h2 class="sec-title">斯坦福 Odyssey 三版五年人生原型对比</h2>
+        <p class="sec-sub">参考 Designing Your Life：不要押单一答案，并行比较三套活法</p>
+      </div>
+      <div class="ody-grid">
+        <div class="ody-card">
+          <span class="ody-tag" style="background:var(--accent-surface,rgba(37,99,235,0.14));color:var(--chart-1,#2563eb)">Plan A · 主线放大</span>
+          <h3 class="ody-title">垂直产业 AI 总架构师 / 合伙人</h3>
+          <p class="ody-desc">把 2D-3D 制版与工序数字化做成行业标准平台，拿高薪或股权，成为服装科技稀缺掌舵者。</p>
+          <div class="ody-bars">
+            <div class="ody-brow"><span class="ody-blbl">现金稳定</span><div class="ody-btrk"><div class="fill" style="width:88%;background:var(--chart-1,#2563eb)"></div></div><span class="ody-bval">8.8</span></div>
+            <div class="ody-brow"><span class="ody-blbl">时间自主</span><div class="ody-btrk"><div class="fill" style="width:35%;background:var(--chart-1,#2563eb)"></div></div><span class="ody-bval">3.5</span></div>
+            <div class="ody-brow"><span class="ody-blbl">复利归属</span><div class="ody-btrk"><div class="fill" style="width:55%;background:var(--chart-1,#2563eb)"></div></div><span class="ody-bval">5.5</span></div>
+          </div>
+        </div>
+        <div class="ody-card">
+          <span class="ody-tag" style="background:rgba(16,185,129,0.14);color:var(--chart-2,#10b981)">Plan B · 组合破局</span>
+          <h3 class="ody-title">微工具 + 海外远程/分时顾问 + 内容</h3>
+          <p class="ody-desc">用 2–3 天海外远程或分时顾问托底现金流，把其余时间投给 CLO/Agent 轻量工具与拆解 IP。</p>
+          <div class="ody-bars">
+            <div class="ody-brow"><span class="ody-blbl">现金稳定</span><div class="ody-btrk"><div class="fill" style="width:68%;background:var(--chart-2,#10b981)"></div></div><span class="ody-bval">6.8</span></div>
+            <div class="ody-brow"><span class="ody-blbl">时间自主</span><div class="ody-btrk"><div class="fill" style="width:88%;background:var(--chart-2,#10b981)"></div></div><span class="ody-bval">8.8</span></div>
+            <div class="ody-brow"><span class="ody-blbl">复利归属</span><div class="ody-btrk"><div class="fill" style="width:92%;background:var(--chart-2,#10b981)"></div></div><span class="ody-bval">9.2</span></div>
+          </div>
+        </div>
+        <div class="ody-card">
+          <span class="ody-tag" style="background:rgba(139,92,246,0.14);color:var(--chart-4,#8b5cf6)">Plan C · 彻底换活法</span>
+          <h3 class="ody-title">数字×实体微品牌 / 旅居间隔年 / 写作</h3>
+          <p class="ody-desc">攒足 18 个月跑道，做按需实体微工作室或跨城市旅居写作，把工作重新放回生活之下。</p>
+          <div class="ody-bars">
+            <div class="ody-brow"><span class="ody-blbl">现金稳定</span><div class="ody-btrk"><div class="fill" style="width:42%;background:var(--chart-4,#8b5cf6)"></div></div><span class="ody-bval">4.2</span></div>
+            <div class="ody-brow"><span class="ody-blbl">时间自主</span><div class="ody-btrk"><div class="fill" style="width:95%;background:var(--chart-4,#8b5cf6)"></div></div><span class="ody-bval">9.5</span></div>
+            <div class="ody-brow"><span class="ody-blbl">复利归属</span><div class="ody-btrk"><div class="fill" style="width:78%;background:var(--chart-4,#8b5cf6)"></div></div><span class="ody-bval">7.8</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="sec-head">
+        <h2 class="sec-title">离线个人财务跑道测算器（把“离场底气”算成精确数字）</h2>
+        <p class="sec-sub">纯本地计算 · 不上传任何数据</p>
+      </div>
+      <div class="calc-grid">
+        <div class="calc-inputs">
+          <div class="slider-row">
+            <div class="slider-top"><span>可动用流动储蓄</span><strong id="valSave">30 万</strong></div>
+            <input id="inpSave" type="range" min="5" max="300" step="5" value="30" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-top"><span>月度基础生活开销</span><strong id="valBurn">1.2 万/月</strong></div>
+            <input id="inpBurn" type="range" min="0.4" max="5.0" step="0.1" value="1.2" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-top"><span>副线/顾问/工具月均净收</span><strong id="valSide">0.5 万/月</strong></div>
+            <input id="inpSide" type="range" min="0" max="5.0" step="0.1" value="0.5" />
+          </div>
+        </div>
+        <div class="calc-out">
+          <div class="out-box">
+            <div class="out-num" id="outPure">25.0 月</div>
+            <div class="out-lbl">零收入纯储蓄跑道</div>
+          </div>
+          <div class="out-box">
+            <div class="out-num" id="outNet">42.9 月</div>
+            <div class="out-lbl">含副线后实际跑道</div>
+          </div>
+          <div class="out-box">
+            <div class="out-num" id="outTarget">21.6 万</div>
+            <div class="out-lbl">18 个月安全底线需求</div>
+          </div>
+          <div class="out-box">
+            <div class="out-num" id="outStatus" style="color:var(--success,#10b981)">已达标</div>
+            <div class="out-lbl" id="outGap">高于底线 +8.4 万</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: 76-RESOURCE GLOBAL & CHINA ATLAS -->
+  <div class="panel" id="panel-atlas">
+    <div class="box">
+      <div class="sec-head">
+        <h2 class="sec-title">全球 &amp; 中国资料库结构分布（共 76 条：69 HTTP 200 + 7 Exa 实测索引）</h2>
+        <p class="sec-sub">实线标签为本机 HTTP 200 直通，虚线标注为 Exa 索引有效（命令行遇 Cloudflare/TLS，浏览器可访）</p>
+      </div>
+      <div class="svg-scroll">
+        <svg id="distSvg" class="bar-svg" viewBox="0 0 640 138" role="img" aria-label="全球与中国资料分类统计条形图"></svg>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="sec-head">
+        <h2 class="sec-title">交互式全球 &amp; 中国博客、长文与播客检索</h2>
+        <p class="sec-sub">当前显示 <span id="resCount">0</span> / <span id="resTotal">76</span> 项 · 已收藏 <span id="favCount">0</span> 项</p>
+      </div>
+      <div class="filter-bar">
+        <input id="searchInput" class="search-inp" type="text" placeholder="搜索关键词（如：FIRE、远程、一人公司、独立研究、服装、播客...）" />
+        <button class="act-btn" id="copyFavBtn" type="button">复制收藏清单</button>
+      </div>
+      <div class="pill-row" id="regionTabs" style="margin-top:0;margin-bottom:10px;"></div>
+      <div class="copy-fallback" id="copyFallback">
+        <span class="sec-sub">沙盒环境已选中文本，请按 ⌘C / Ctrl+C 复制：</span>
+        <textarea id="copyText" readonly></textarea>
+      </div>
+      <div class="res-grid" id="resGrid"></div>
+    </div>
+  </div>
+
+  <!-- TAB 5: 7-DAY STARTER TRACK & SNAPSHOT EXPORT -->
+  <div class="panel" id="panel-starter">
+    <div class="box">
+      <div class="sec-head">
+        <h2 class="sec-title">跨年 7 日精选听读启动清单（每天 1 全球 + 1 中国）</h2>
+        <p class="sec-sub">已完成 <span id="dayDone">0</span> / 7 天</p>
+      </div>
+      <div class="prog-bar-wrap">
+        <div class="prog-track"><div class="prog-fill" id="dayProg" style="width:0%"></div></div>
+        <span class="mono-badge" id="dayPct">0%</span>
+      </div>
+      <div class="day-list" id="dayList"></div>
+      <div class="footer-bar">
+        <span class="sec-sub">导出你的 60 天支线勾选、收藏资料、跑道参数与 7 日进度为本地 JSON 快照。</span>
+        <button class="act-btn" id="exportBtn" type="button">导出决策快照 JSON</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Standalone browser theme bootstrap (only runs when T3 theme variables are absent)
+(function bootstrapStandalone() {
+  const cs = getComputedStyle(document.documentElement);
+  if (!cs.getPropertyValue("--card").trim()) {
+    document.body.classList.add("standalone");
+    const applyTheme = (dark) => {
+      const r = document.documentElement.style;
+      if (dark) {
+        r.setProperty("--background", "#09090b");
+        r.setProperty("--foreground", "#f4f4f5");
+        r.setProperty("--muted-foreground", "#a1a1aa");
+        r.setProperty("--card", "#121216");
+        r.setProperty("--secondary", "#1c1c22");
+        r.setProperty("--secondary-foreground", "#e4e4e7");
+        r.setProperty("--border", "#27272a");
+        r.setProperty("--primary", "#3b82f6");
+        r.setProperty("--primary-foreground", "#ffffff");
+        r.setProperty("--info", "#60a5fa");
+        r.setProperty("--success", "#34d399");
+        r.setProperty("--warning", "#fbbf24");
+        r.setProperty("--accent-surface", "rgba(59,130,246,0.14)");
+      } else {
+        r.setProperty("--background", "#f8fafc");
+        r.setProperty("--foreground", "#18181b");
+        r.setProperty("--muted-foreground", "#71717a");
+        r.setProperty("--card", "#ffffff");
+        r.setProperty("--secondary", "#f4f4f5");
+        r.setProperty("--secondary-foreground", "#27272a");
+        r.setProperty("--border", "#e4e4e7");
+        r.setProperty("--primary", "#2563eb");
+        r.setProperty("--primary-foreground", "#ffffff");
+        r.setProperty("--info", "#2563eb");
+        r.setProperty("--success", "#10b981");
+        r.setProperty("--warning", "#d97706");
+        r.setProperty("--accent-surface", "rgba(37,99,235,0.10)");
+      }
+      r.setProperty("--chart-1", "#3b82f6");
+      r.setProperty("--chart-2", "#10b981");
+      r.setProperty("--chart-3", "#f59e0b");
+      r.setProperty("--chart-4", "#8b5cf6");
+      r.setProperty("--chart-5", "#ec4899");
+    };
+    let isDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    applyTheme(isDark);
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      isDark = !isDark;
+      applyTheme(isDark);
+    });
+  }
+})();
+
+const MODELS = [
+  {
+    id: 1, short: "产业AI合伙人", cat: "industry", name: "1. 垂直产业 AI 架构师 / 技术合伙人",
+    x: 2.5, y: 9.4, scores: [2.5, 9.4, 8.8, 8.0], color: "var(--chart-3, #f59e0b)",
+    mech: "深耕服装制版、3D 仿真与工艺数字化，成为实体制造或产业 AI 团队的技术掌舵者。",
+    cost: "深度绑定单一组织节奏，跨部门对齐与内部政治消耗高。",
+    samples: "全球：工业 AI 垂直独角兽 CTO ｜ 中国：珠三角/长三角服装供应链技术负责人",
+    exp: "把轻量 3D 展量验证与工序知识库做成团队统一基座，同时沉淀个人行业声誉。",
+    links: [
+      { l: "晚点聊 LateTalk", u: "https://www.xiaoyuzhoufm.com/podcast/61933ace1b4320461e91fd55" },
+      { l: "42章经", u: "https://www.xiaoyuzhoufm.com/podcast/648b0b641c48983391a63f98" }
+    ]
+  },
+  {
+    id: 2, short: "垂直微SaaS/CLI", cat: "tool", name: "2. 垂直微 SaaS / 轻量 CLI 工具创始人",
+    x: 8.4, y: 9.4, scores: [8.4, 9.4, 5.5, 7.6], color: "var(--chart-1, #2563eb)",
+    mech: "切入 CLO3D / Style3D 或 AI Coding Agent 最痛单点，做成几秒出结果的轻量插件或 CLI 订阅收费。",
+    cost: "前 6–12 个月冷启动孤独，必须自己扛精准获客、定价与售后。",
+    samples: "全球：Simon Willison / Micro-SaaS 创始人 ｜ 中国：《硬地骇客》《出海去》独立开发者",
+    exp: "把 check-garment 或缩褶展量 CLI 录 3 分钟演示，发 CLO-SET 与小红书测 10 个陌生付费意向。",
+    links: [
+      { l: "硬地骇客", u: "https://www.xiaoyuzhoufm.com/podcast/640ee2438be5d40013fe4a87" },
+      { l: "Simon Willison", u: "https://simonwillison.net/" },
+      { l: "十字路口×硬地骇客", u: "https://www.xiaoyuzhoufm.com/episode/666e4326c26e396a360f1314" }
+    ]
+  },
+  {
+    id: 3, short: "一人公司/分时CTO", cat: "industry", name: "3. 一人公司（OPC）/ AI 精品工作室 / 分时 CTO",
+    x: 6.4, y: 8.7, scores: [6.4, 8.7, 7.2, 8.2], color: "var(--chart-3, #f59e0b)",
+    mech: "用你现成的 Agent 流水线和行业技能库，为 2–4 家服装品牌或 AI 队按结果收费或做分时 CTO。",
+    cost: "容易滑回高薪项目制外包打工人，必须持续把交付抽象成可复用资产。",
+    samples: "全球：Fractional CTO / AI Boutique ｜ 中国：《一人公司》、前大厂 VP 独立工作室",
+    exp: "在职前提下接 1 次 2 小时付费工作流诊断，验证脱离公司名片后的独立收款闭环。",
+    links: [
+      { l: "一人公司 (小宇宙)", u: "https://www.xiaoyuzhoufm.com/podcast/6480b91120ec3cbc460382cc" },
+      { l: "从VP到一人公司", u: "https://www.xiaoyuzhoufm.com/episode/69813c6c70a2552071b42f19" }
+    ]
+  },
+  {
+    id: 4, short: "组合型职业", cat: "portfolio", name: "4. 组合型职业 / 斜杠人生（Portfolio Career）",
+    x: 9.2, y: 8.1, scores: [9.2, 8.1, 7.4, 7.2], color: "var(--chart-2, #10b981)",
+    mech: "并行 2–3 条互补模块：例如 2–3 天高单价顾问托底 + 1 个轻量工具复利 + 1 个内容频道获客。",
+    cost: "上下文切换损耗大，必须严格划死每个模块的时间边界。",
+    samples: "全球：Paul Millerd / Squiggly Careers ｜ 中国：《三五环》刘飞、Randy",
+    exp: "在现有工作外固定维持 1 个开源工具 + 每周 1 篇实测拆解，连续观察 8 周正反馈。",
+    links: [
+      { l: "The Pathless Path", u: "https://pathlesspath.com/" },
+      { l: "Squiggly Careers", u: "https://www.squigglycareers.com/listen/how-to-manage-a-portfolio-career/" },
+      { l: "三五环", u: "https://www.xiaoyuzhoufm.com/podcast/5e280fab418a84a0461faa3c" }
+    ]
+  },
+  {
+    id: 5, short: "硬核拆解媒体", cat: "tool", name: "5. 硬核技术拆解媒体 + 知识产品 / 社区",
+    x: 7.7, y: 7.3, scores: [7.7, 7.3, 6.0, 8.6], color: "var(--chart-1, #2563eb)",
+    mech: "延续你小红书拆 GitHub 高星的锋利风格，做“帮同行省时间、拆伪存真”的硬核媒体并导流自家工具。",
+    cost: "纯流量生意极其耗产能，容易被平台算法绑架，必须尽快沉淀私域或产品。",
+    samples: "全球：The Pragmatic Engineer / Every / Latent Space ｜ 中国：阮一峰 / 张小珺 / 阳志平",
+    exp: "连发 3 篇“AI 进服装工厂真实踩坑”图文，检验行业精准私信与咨询转化率。",
+    links: [
+      { l: "Pragmatic Engineer", u: "https://blog.pragmaticengineer.com/how-to-become-a-full-time-creator/" },
+      { l: "Every.to", u: "https://every.to/" },
+      { l: "Latent Space", u: "https://www.latent.space/" }
+    ]
+  },
+  {
+    id: 6, short: "海外远程/游民", cat: "portfolio", name: "6. 全球远程工程 / 地理套利生活（Geo-Arbitrage）",
+    x: 6.3, y: 6.5, scores: [6.3, 6.5, 8.4, 6.2], color: "var(--chart-2, #10b981)",
+    mech: "拿欧美/新加坡 AI 或图形学公司全职远程美元薪资，住低成本宜居城市，换取准点下班与清晰边界。",
+    cost: "英语口语与异步协作门槛高，需自行处理时区差、孤独感与跨境税务社保。",
+    samples: "全球：Remote AI Engineers / Tropical MBA ｜ 中国：电鸭社区、少数派海外远程、数字游民部落",
+    exp: "把 pi-* Agent 扩展写成英文架构文发 Hacker News / X，同时对标 10 个海外远程 AI JD。",
+    links: [
+      { l: "电鸭社区", u: "https://eleduck.com/" },
+      { l: "少数派海外远程文", u: "https://sspai.com/post/73284" },
+      { l: "数字游民部落", u: "https://www.jarodise.com/" }
+    ]
+  },
+  {
+    id: 7, short: "独立研究员", cat: "tool", name: "7. 独立研究员 / 开源作者 / 基金资助学者",
+    x: 9.0, y: 6.3, scores: [9.0, 6.3, 4.5, 5.8], color: "var(--chart-1, #2563eb)",
+    mech: "专注计算服装学、轻量物理仿真或 Agent 评测基准，靠开源赞助、AI 实验室 Grant 与顶级顾问维生。",
+    cost: "收入波动极大，高度依赖英文公开写作和全球学术/工程圈可见度。",
+    samples: "全球：Nadia Asparouhova / Simon Willison / Karpathy ｜ 中国：《开源面对面》维护者",
+    exp: "把一组 CLO3D/JEPA 或 Agent 评测整理为可复现开源 Benchmark 并公开研究笔记。",
+    links: [
+      { l: "Nadia Asparouhova", u: "https://nadia.xyz/" },
+      { l: "Paul Graham", u: "https://www.paulgraham.com/greatwork.html" },
+      { l: "开源面对面", u: "https://www.xiaoyuzhoufm.com/podcast/617ab62d9a75e8810fc37b99" }
+    ]
+  },
+  {
+    id: 8, short: "数字×实体微品牌", cat: "pivot", name: "8. 数字技术 × 实体服装微品牌 / 柔性工作室",
+    x: 4.5, y: 5.5, scores: [4.5, 5.5, 5.0, 4.4], color: "var(--chart-4, #8b5cf6)",
+    mech: "与优秀版师或设计师合伙，用 AI 制版 + 3D 预验证 + 小单快反供应链做细分垂类服装品牌赚实物毛利。",
+    cost: "退货率、库存、供应链品控和审美营销是完全不同于写代码的硬仗。",
+    samples: "全球：Kitty Yeung 按需服装制造 / 独立创意室 ｜ 中国：小红书垂直设计师主理人品牌",
+    exp: "联合 1 位独立版师做 10 件小批量测试款，完整跑通 3D 预验证→工厂样衣→预售闭环。",
+    links: [
+      { l: "扩博智聊：AI×时尚", u: "https://www.xiaoyuzhoufm.com/episode/6466bc82b8da9fc916700089" },
+      { l: "CLO-SET CONNECT", u: "https://connect.clo-set.com/" }
+    ]
+  },
+  {
+    id: 9, short: "会员制创作/手艺", cat: "portfolio", name: "9. 会员制独立作者 / 创意出版 / 手艺生活",
+    x: 9.1, y: 4.7, scores: [9.1, 4.7, 5.2, 6.8], color: "var(--chart-2, #10b981)",
+    mech: "不靠广告和流量博弈，围绕深度写作、视觉、摄影、播客或独立课程建立 500–1000 位核心付费会员。",
+    cost: "前期信任积累慢，需要稳定且独特的个人审美与长期心智输出。",
+    samples: "全球：Craig Mod / Austin Kleon / TCI ｜ 中国：独立播客主理人、深度专栏作者",
+    exp: "连续 8 周发布高质量长文或播客笔记，记录最让你进入心流而非追热点的话题。",
+    links: [
+      { l: "Craig Mod", u: "https://craigmod.com/" },
+      { l: "Austin Kleon", u: "https://austinkleon.com/" },
+      { l: "The Creative Independent", u: "https://thecreativeindependent.com/" }
+    ]
+  },
+  {
+    id: 10, short: "微型收购改造", cat: "pivot", name: "10. 微型收购与存量传统生意 AI 改造（Micro-PE）",
+    x: 5.8, y: 3.9, scores: [5.8, 3.9, 6.8, 3.6], color: "var(--chart-4, #8b5cf6)",
+    mech: "不从零冷启动，而是收购或技术入股已有老客户的传统小生意（制版室/老 SaaS/辅料贸易）用 AI 翻倍利润。",
+    cost: "需要本金或合伙谈判能力，尽调看错账目或老客户流失风险高。",
+    samples: "全球：Acquiring Minds / Acquire.com ｜ 中国：存量传统工厂/外贸小生意技术入股",
+    exp: "听 5 期 Acquiring Minds 并深聊 2 位传统服装/辅料老板，算清他们的人工瓶颈与净利。",
+    links: [
+      { l: "Acquiring Minds", u: "https://acquiringminds.co/" },
+      { l: "商业就是这样", u: "https://www.xiaoyuzhoufm.com/podcast/6022a180ef5fdaddc30bb101" }
+    ]
+  },
+  {
+    id: 11, short: "高影响力/教育转向", cat: "pivot", name: "11. 高社会影响力议题 / AI 安全 / 跨界教育与咨询",
+    x: 4.1, y: 3.1, scores: [4.1, 3.1, 6.6, 5.4], color: "var(--chart-1, #2563eb)",
+    mech: "把一生 8 万小时工作投向你真正在意的公共难题（AI 安全、教育创新、心理支持、科研工具或非营利组织）。",
+    cost: "短期商业回报通常低于大厂，需要重新建立跨界履历与领域人脉。",
+    samples: "全球：80,000 Hours / Ness Labs ｜ 中国：《故事FM》《职业离想》跨界转型者",
+    exp: "完整读一遍 80,000 Hours Career Guide，列一张“即使薪水打七折也愿意干五年”的议题清单。",
+    links: [
+      { l: "80,000 Hours 指南", u: "https://80000hours.org/career-guide/" },
+      { l: "Ness Labs", u: "https://nesslabs.com/" },
+      { l: "职业离想 (小宇宙)", u: "https://www.xiaoyuzhoufm.com/podcast/649ceed2ceefd45a5d280d64" }
+    ]
+  },
+  {
+    id: 12, short: "FIRE/周期性间隔年", cat: "pivot", name: "12. Coast FIRE + 周期性间隔年 / 彻底慢生活",
+    x: 9.4, y: 2.3, scores: [9.4, 2.3, 6.2, 6.4], color: "var(--chart-4, #8b5cf6)",
+    mech: "先攒出 1–3 年生活跑道，把工作降级为人生工具而非身份锚点，穿插 3–6 个月间隔年旅居、学习新手艺或重置人生。",
+    cost: "需要顶住社会时钟压力与同龄人比较，自己建立稳定的日常结构与社群。",
+    samples: "全球：Mr. Money Mustache / Tim Ferriss ｜ 中国：《无人知晓》孟岩、Hawstein、July、少数派裸辞实录",
+    exp: "用第 3 标签跑道测算器算清 18 个月底线，并对照读完成功与迷茫两篇间隔年实录。",
+    links: [
+      { l: "无人知晓 (小宇宙)", u: "https://www.xiaoyuzhoufm.com/podcast/611719d3cb0b82e1df0ad29e" },
+      { l: "Mr. Money Mustache", u: "https://www.mrmoneymustache.com/" },
+      { l: "少数派裸辞数据复盘", u: "https://sspai.com/post/75149" },
+      { l: "GAP 2 年后反思", u: "https://julytao.com/posts/lost/" }
+    ]
+  }
+];
+
+// 76 total verified resources: 69 HTTP 200 (v:"200") + 7 Exa-indexed (v:"exa", CLI Cloudflare/TLS)
+const RESOURCES = [
+  // Global Blogs & Essays (19: 17 HTTP 200 + 2 Exa)
+  { r: "global", f: "blog", v: "200", tag: "全球 · 博客/书", t: "The Pathless Path（Paul Millerd）", d: "拆解“默认人生轨道”为何让人成功却空虚，系统讲如何一步步走出常规路径。", u: "https://pathlesspath.com/" },
+  { r: "global", f: "blog", v: "200", tag: "全球 · 长文", t: "Paul Graham：How to Do Great Work", d: "硅谷经典长文，讨论如何在交叉领域找到真正值得投入一生的事业。", u: "https://www.paulgraham.com/greatwork.html" },
+  { r: "global", f: "blog", v: "200", tag: "全球 · 方法论", t: "Designing Your Life（斯坦福人生设计）", d: "用低成本原型试探替代空想，提供“三个五年 Odyssey 人生原型”。", u: "https://designingyour.life/" },
+  { r: "global", f: "blog", v: "200", tag: "全球 · 指南", t: "80,000 Hours Career Guide", d: "牛津背景研究机构：把一生 8 万工作小时投向高杠杆与 AI 时代关键议题。", u: "https://80000hours.org/career-guide/" },
+  { r: "global", f: "blog", v: "200", tag: "全球 · 访谈站", t: "The Creative Independent", d: "数百位跨行业创作者关于“如何维持可持续独立生活”的诚实对话与手册。", u: "https://thecreativeindependent.com/" },
+  { r: "global", f: "blog", v: "200", tag: "全球 · 长文", t: "Wait But Why（Tim Urban）", d: "以深度图解文章拆解时间有限性、职业决策、社会从众与人类未来。", u: "https://waitbutwhy.com/" },
+  { r: "global", f: "blog", v: "200", tag: "全球 · 博客", t: "Simon Willison's Weblog", d: "当代独立研究员 + 开源工具作者 + 技术博主的顶级个人品牌范本。", u: "https://simonwillison.net/" },
+  { r: "global", f: "blog", v: "200", tag: "全球 · 刊物", t: "Every（AI 时代媒体 + 软件工作室）", d: "探索“内容媒体 + 垂直 AI 软件孵化”的新型高杠杆小团队模式。", u: "https://every.to/" },
+  { r: "global", f: "blog", v: "200", tag: "全球 · 长文", t: "The Pragmatic Engineer：工程师转全职创作者实话", d: "摊开大厂工程管理者转做独立媒体与产品的真实财务和心理账本。", u: "https://blog.pragmaticengineer.com/how-to-become-a-full-time-creator/" },
+  { r: "global", f: "blog", v: "200", tag: "全球 · 刊物", t: "Latent Space（AI Engineer 刊物）", d: "全球 AI Engineer 职业演化、Agent 工程与前沿技术的一手阵地。", u: "https://www.latent.space/" },
+  { r: "global", f: "blog", v: "200", tag: "全球 · 案例库", t: "Acquiring Minds（微型收购传统实业）", d: "不从零写代码，而是收购已有现金流的传统小企业再做升级的真实案例。", u: "https://acquiringminds.co/" },
+  { r: "global", f: "blog", v: "200", tag: "全球 · 博客", t: "Craig Mod（会员制独立作家与出版人）", d: "旅居日本徒步写书摄影，靠几千名读者会员订阅优雅维生的典范。", u: "https://craigmod.com/" },
+  { r: "global", f: "blog", v: "200", tag: "全球 · 博客", t: "Nadia Asparouhova（独立研究者生态）", d: "深度研究开源作者、独立研究员与资助型知识工作如何跳出公司体制。", u: "https://nadia.xyz/" },
+  { r: "global", f: "blog", v: "200", tag: "全球 · 博客", t: "Austin Kleon（Show Your Work）", d: "关于公开记录工作过程、建立创意副业与可持续艺术生活的极简博客。", u: "https://austinkleon.com/" },
+  { r: "global", f: "blog", v: "200", tag: "全球 · 博客", t: "Ness Labs（微小实验与非线性职业）", d: "用“微小实验（Tiny Experiments）”取代宏大规划，低成本试探人生分支。", u: "https://nesslabs.com/" },
+  { r: "global", f: "blog", v: "200", tag: "全球 · 博客", t: "Mr. Money Mustache（FIRE 启蒙站）", d: "全球财务独立、降低物欲换取终身时间自由的经典博客。", u: "https://www.mrmoneymustache.com/" },
+  { r: "global", f: "blog", v: "200", tag: "全球 · 博客", t: "Tim Ferriss Blog（生活方式设计）", d: "涵盖迷你退休、跨界技能拆解与全球高自主生活方式的长文库。", u: "https://tim.blog/" },
+  { r: "global", f: "blog", v: "exa", tag: "全球 · 博客", t: "Derek Sivers Blog（拒绝社会剧本）", d: "CD Baby 创始人写的极简短文博客，探讨移居、重塑人生与反常识决策。", u: "https://sive.rs/blog" },
+  { r: "global", f: "blog", v: "exa", tag: "全球 · 长文", t: "Anna Mackenzie：WTF is a portfolio career?", d: "极其清醒不灌鸡汤的组合型职业入门拆解文章。", u: "https://annamackstack.substack.com/p/wtf-is-a-portfolio-career" },
+
+  // Global Community (1 Exa)
+  { r: "global", f: "community", v: "exa", tag: "全球 · 社区", t: "Indie Hackers（全球独立开发者社区）", d: "全球自力更生（Bootstrapped）小生意与微 SaaS 创始人收入实录库。", u: "https://www.indiehackers.com/" },
+
+  // Global Podcasts (11: 10 HTTP 200 + 1 Exa)
+  { r: "global", f: "podcast", v: "200", tag: "全球 · 播客", t: "The Pathless Path Podcast", d: "长期访谈全球不走寻常路的独立作者、工程师、自由顾问与探索者。", u: "https://podcast.pathlesspath.com/" },
+  { r: "global", f: "podcast", v: "200", tag: "全球 · 单集", t: "Pathless Path #135：对谈 Derek Sivers", d: "谈打破舒适平台期、移居他国重启人生、用一个小动作撬动新生活。", u: "https://podcast.pathlesspath.com/episodes/quitting-the-comfort-plateau-derek-sivers-on-the-lessons-from-the-great-musicians-constantly-changing-and-moving-travel-as-a-tool-to-change-life-always-asking-whats-good-about-this-taking-the-one-little-action-that-gets-things-rolling-what-he-learnt-from-people-in-singapore-and-the-scripts-aroundhaving-children" },
+  { r: "global", f: "podcast", v: "200", tag: "全球 · 播客", t: "The 80,000 Hours Podcast", d: "深度对话全球科学家与政策专家，探讨如何把职业投入高影响力问题。", u: "https://80000hours.org/podcast/" },
+  { r: "global", f: "podcast", v: "200", tag: "全球 · 播客", t: "Squiggly Careers（组合型职业专题）", d: "落地拆解非线性职业与 Portfolio Career 如何兼顾多条收入线。", u: "https://www.squigglycareers.com/listen/how-to-manage-a-portfolio-career/" },
+  { r: "global", f: "podcast", v: "200", tag: "全球 · 访谈", t: "Lenny × Paul Millerd：重定义成功与归属", d: "1 小时精华访谈：克服失去头衔恐惧与 3 个月可控间隔年实操。", u: "https://www.lennysnewsletter.com/p/redefining-success-purpose-and-belonging" },
+  { r: "global", f: "podcast", v: "200", tag: "全球 · 访谈", t: "Lenny：The rise of the professional vibe coder", d: "观察 AI 编程爆发后诞生的新型个人产品构建者与新职业物种。", u: "https://www.lennysnewsletter.com/p/getting-paid-to-vibe-code" },
+  { r: "global", f: "podcast", v: "200", tag: "全球 · 播客", t: "The Tim Ferriss Show", d: "跨领域高手深度长访谈，挖掘不同人生模型的底层习惯与取舍。", u: "https://tim.blog/podcast/" },
+  { r: "global", f: "podcast", v: "200", tag: "全球 · 访谈", t: "Tim Ferriss × Craig Mod (#802)", d: "详解东京低成本创作、副线任务、创意闭关与用副业买回未来自由。", u: "https://tim.blog/2025/03/29/craig-mod-transcript/" },
+  { r: "global", f: "podcast", v: "200", tag: "全球 · 访谈", t: "Tim Ferriss × Cal Newport (#568)", d: "谈匠人思维、深度生活、慢生产力以及为何不要盲目追随空洞激情。", u: "https://tim.blog/2022/02/02/cal-newport/" },
+  { r: "global", f: "podcast", v: "200", tag: "全球 · 播客", t: "Design Matters（Debbie Millman）", d: "全球最长寿的设计与创意人生深度访谈，听见跨学科创作者的真实起伏。", u: "https://www.designmattersmedia.com/" },
+  { r: "global", f: "podcast", v: "exa", tag: "全球 · 播客", t: "Tropical MBA（地点自由创业者）", d: "专注全球地理套利与生活方式生意的老牌深度创业播客。", u: "https://tropicalmba.com/" },
+
+  // China Podcasts (26 HTTP 200)
+  { r: "china", f: "podcast", v: "200", tag: "中国 · 小宇宙", t: "《无人知晓》（孟岩）", d: "中文世界谈财务自由、人生节奏与摆脱社会时钟焦虑最耐听的播客。", u: "https://www.xiaoyuzhoufm.com/podcast/611719d3cb0b82e1df0ad29e" },
+  { r: "china", f: "podcast", v: "200", tag: "中国 · 小宇宙", t: "《纵横四海》（携隐 Melody）", d: "高质量自我探索、职业策略与深度拆书，适合系统重塑人生决策框架。", u: "https://www.xiaoyuzhoufm.com/podcast/62694abdb221dd5908417d1e" },
+  { r: "china", f: "podcast", v: "200", tag: "中国 · 小宇宙", t: "《硬地骇客》", d: "中国独立开发者出海、微 SaaS 与一人公司赚钱实战高密度访谈。", u: "https://www.xiaoyuzhoufm.com/podcast/640ee2438be5d40013fe4a87" },
+  { r: "china", f: "podcast", v: "200", tag: "中国 · 小宇宙", t: "《三五环》（刘飞）", d: "互联网产品人跨界写书、播客与实体茶品牌的斜杠样本，常访谈自由职业者。", u: "https://www.xiaoyuzhoufm.com/podcast/5e280fab418a84a0461faa3c" },
+  { r: "china", f: "podcast", v: "200", tag: "中国 · 小宇宙", t: "《十字路口 Crossing》", d: "紧跟 AI 时代超级个体与新创业者，剖析小而美独立生意的打法。", u: "https://www.xiaoyuzhoufm.com/podcast/60502e253c92d4f62c2a9577" },
+  { r: "china", f: "podcast", v: "200", tag: "中国 · 单集", t: "《十字路口》×《硬地骇客》：AI 时代的小生意", d: "直击 AI 时代普通技术人如何从焦虑走向可控的小生意闭环。", u: "https://www.xiaoyuzhoufm.com/episode/666e4326c26e396a360f1314" },
+  { r: "china", f: "podcast", v: "200", tag: "中国 · 小宇宙", t: "《张小珺 Jùn｜商业访谈录》", d: "2–7 小时超长深度访谈，听一线 AI 创始人与投资人对 2026–2027 周期判断。", u: "https://www.xiaoyuzhoufm.com/podcast/626b46ea9cbbf0451cf5a962" },
+  { r: "china", f: "podcast", v: "200", tag: "中国 · 小宇宙", t: "《42章经》（曲凯）", d: "冷峻务实地剖析 AI、垂直 SaaS 创业现状与新一轮商业机会。", u: "https://www.xiaoyuzhoufm.com/podcast/648b0b641c48983391a63f98" },
+  { r: "china", f: "podcast", v: "200", tag: "中国 · 小宇宙", t: "《晚点聊 LateTalk》", d: "一手科技与硬科技工程师/创始人的十年职业选择深度访谈。", u: "https://www.xiaoyuzhoufm.com/podcast/61933ace1b4320461e91fd55" },
+  { r: "china", f: "podcast", v: "200", tag: "中国 · 小宇宙", t: "《得意忘形》（张潇雨）", d: "中文自由职业与生活设计启蒙级播客，反问“社会剧本”与边界感。", u: "https://www.xiaoyuzhoufm.com/podcast/5e74543a418a84a046c4e50e" },
+  { r: "china", f: "podcast", v: "200", tag: "中国 · 小宇宙", t: "《知行小酒馆》", d: "围绕长期财富观、职业拐点与生活松弛感的务实对谈。", u: "https://www.xiaoyuzhoufm.com/podcast/6013f9f58e2f7ee375cf4216" },
+  { r: "china", f: "podcast", v: "200", tag: "中国 · 小宇宙", t: "《出海去孵化器》", d: "聚焦中国独立开发者与微型团队打造全球付费产品的实操经验。", u: "https://www.xiaoyuzhoufm.com/podcast/646a8c23023239d3851f5e70" },
+  { r: "china", f: "podcast", v: "200", tag: "中国 · 小宇宙", t: "《一人公司》", d: "拆解国内一人公司的商业模式、定价策略与 AI 个人杠杆。", u: "https://www.xiaoyuzhoufm.com/podcast/6480b91120ec3cbc460382cc" },
+  { r: "china", f: "podcast", v: "200", tag: "中国 · 单集", t: "Slightly Open：从科技公司 VP 到一人公司", d: "前科技高管分享如何用 AI 把自己活成一支高产出队伍。", u: "https://www.xiaoyuzhoufm.com/episode/69813c6c70a2552071b42f19" },
+  { r: "china", f: "podcast", v: "200", tag: "中国 · 小宇宙", t: "《捕蛇者说》", d: "一线程序员聊编程、2026 Agent 编程新趋势与技术人长期出路。", u: "https://www.xiaoyuzhoufm.com/podcast/5e2864f7418a84a04628f2da" },
+  { r: "china", f: "podcast", v: "200", tag: "中国 · 小宇宙", t: "《开源面对面》", d: "真实呈现开源工程师转向社区维护、独立布道与全球协作的职业路。", u: "https://www.xiaoyuzhoufm.com/podcast/617ab62d9a75e8810fc37b99" },
+  { r: "china", f: "podcast", v: "200", tag: "中国 · 小宇宙", t: "《故事FM》", d: "普通人第一人称口述，打开千百种超出互联网想象的冷门职业与活法。", u: "https://www.xiaoyuzhoufm.com/podcast/5e280fad418a84a0461fb38b" },
+  { r: "china", f: "podcast", v: "200", tag: "中国 · 小宇宙", t: "《职业离想》", d: "专门访谈跳出常规轨道、跨行业转行与重塑工作意义的人。", u: "https://www.xiaoyuzhoufm.com/podcast/649ceed2ceefd45a5d280d64" },
+  { r: "china", f: "podcast", v: "200", tag: "中国 · 小宇宙", t: "《不想上班的100种活法》", d: "聚焦非传统上班族与多元搞钱路径的真实案例访谈。", u: "https://www.xiaoyuzhoufm.com/podcast/6921309079733215df940fc7" },
+  { r: "china", f: "podcast", v: "200", tag: "中国 · 小宇宙", t: "《数字游牧》", d: "中文数字游民、远程办公与跨城市旅居生活方式对谈。", u: "https://www.xiaoyuzhoufm.com/podcast/677212d915a5fd520e9bf7c8" },
+  { r: "china", f: "podcast", v: "200", tag: "中国 · 小宇宙", t: "《商业就是这样》", d: "看清各行各业赚钱底层逻辑，避免盲目跨界踩消费与供应链大坑。", u: "https://www.xiaoyuzhoufm.com/podcast/6022a180ef5fdaddc30bb101" },
+  { r: "china", f: "podcast", v: "200", tag: "中国 · 小宇宙", t: "《硅谷101》", d: "硅谷科技前沿、AI 产业周期与全球技术职业动态深度报道。", u: "https://www.xiaoyuzhoufm.com/podcast/5e5c52c9418a84a04625e6cc" },
+  { r: "china", f: "podcast", v: "200", tag: "中国 · 小宇宙", t: "《声东击西》", d: "以记者视角记录社会变迁中的个体坐标，跳出纯科技信息茧房。", u: "https://www.xiaoyuzhoufm.com/podcast/5e2831ed418a84a046231c00" },
+  { r: "china", f: "podcast", v: "200", tag: "中国 · 小宇宙", t: "《不合时宜》", d: "全球视野下的跨文化生活、移居体验与非主流人生思考。", u: "https://www.xiaoyuzhoufm.com/podcast/5e280fb8418a84a0461fd076" },
+  { r: "china", f: "podcast", v: "200", tag: "中国 · 小宇宙", t: "《随机波动》", d: "文化与社会深度对话，拓宽对“好生活”定义的单一想象。", u: "https://www.xiaoyuzhoufm.com/podcast/5e7cc741418a84a046b0c2bd" },
+  { r: "china", f: "podcast", v: "200", tag: "中国 · 小宇宙", t: "《岩中花述》", d: "深度长访谈，呈现不同行业与人生阶段“一生不断找北”的生命力样本。", u: "https://www.xiaoyuzhoufm.com/podcast/625635587bfca4e73e990703" },
+
+  // China Blogs & Communities (14 HTTP 200)
+  { r: "china", f: "blog", v: "200", tag: "中国 · 专栏长文", t: "阮一峰：《U 盘化生存和 Uber-job》", d: "“自带信息、不装系统、随时插拔”的独立职业生存经典文章。", u: "https://www.ruanyifeng.com/blog/2020/07/weekly-issue-114.html" },
+  { r: "china", f: "blog", v: "200", tag: "中国 · 独立博客", t: "Hawstein：《一个独立创造者的五年》", d: "国内程序员不上班五年的真实收入曲线、波动与心态变化复盘。", u: "https://hawstein.com/2023/07/12/five-years-of-an-indie-hacker/" },
+  { r: "china", f: "blog", v: "200", tag: "中国 · 独立博客", t: "Randy：《不上班的第一年》", d: "中文独立创作者离开公司第一年的真实账本、时间结构与自我重建。", u: "https://www.lutaonan.com/blog/a-year-off-work/" },
+  { r: "china", f: "blog", v: "200", tag: "中国 · 深度随笔", t: "阳志平：《夏天，关于人生发展的 24 条心得》", d: "2026 年新作，从心智模型与长期主义拆解反共识人生策略。", u: "https://yangzhiping.com/essays/20260905/" },
+  { r: "china", f: "blog", v: "200", tag: "中国 · 实录", t: "严俊羿：《从自由职业到远程工作三年记》", d: "亲身对比自由职业与海外远程全职在边界感、收入与焦虑上的差异。", u: "https://yanjunyi.com/blog/posts/freelance-3-years" },
+  { r: "china", f: "blog", v: "200", tag: "中国 · 万字长文", t: "少数派：《找了份海外的远程工作》", d: "手把手拆解国内工程师如何拿海外远程 Offer 及如何谈生活边界。", u: "https://sspai.com/post/73284" },
+  { r: "china", f: "blog", v: "200", tag: "中国 · 数据复盘", t: "少数派：《4000字+4张图表复盘裸辞一年》", d: "用真实时间与开销数据记录裸辞一整年，极具客观参考价值。", u: "https://sspai.com/post/75149" },
+  { r: "china", f: "blog", v: "200", tag: "中国 · 独立博客", t: "阿小信：《失业的全职独立开发，我的 Plan B》", d: "中年程序员用全职独立开发建立个人 Plan B 的真实实录。", u: "https://blog.axiaoxin.com/post/axiaoxin-talk-freelancing-1/" },
+  { r: "china", f: "blog", v: "200", tag: "中国 · 年度复盘", t: "搬砖的小明：《被 AI 冲击后，我却更自由了》", d: "极其坦诚的国内大厂码农破局实录，讲透放下执念后的松弛感。", u: "https://www.xiaoming.io/2025-year-end-review/" },
+  { r: "china", f: "blog", v: "200", tag: "中国 · 反面对照", t: "July's Blog：《GAP 2 年后》", d: "两年间隔年后的诚实迷茫反思，帮你提前看见“脱离组织”的真实阴影。", u: "https://julytao.com/posts/lost/" },
+  { r: "china", f: "blog", v: "200", tag: "中国 · 实录", t: "不上班研究所：《裸辞不上班的这一年》", d: "记录脱离打卡体制后如何重建自我掌控感与生活秩序。", u: "https://www.toocool.cc/p/1828" },
+  { r: "china", f: "community", v: "200", tag: "中国 · 社区", t: "电鸭社区（eleduck.com）", d: "中国最早最活跃的远程工作、自由职业招聘与真实转型访谈社区。", u: "https://eleduck.com/" },
+  { r: "china", f: "community", v: "200", tag: "中国 · 博客站", t: "数字游民部落（Jarod）", d: "系统探讨地理套利、跨国旅居与非标准生活方式设计的中文站。", u: "https://www.jarodise.com/" },
+  { r: "china", f: "community", v: "200", tag: "中国 · GitHub", t: "awesome-one-person-company", d: "中文圈整理的一人公司真实案例、工具链与商业模式导航库。", u: "https://github.com/chen103226/awesome-one-person-company" },
+
+  // Vertical Fashion-AI & 3D (5: 2 HTTP 200 + 3 Exa)
+  { r: "vertical", f: "podcast", v: "200", tag: "垂直 · 小宇宙", t: "扩博智聊：AI × 时尚｜服装设计与工具边界", d: "一线访谈，直接拆解 AI 切入服装设计产业链的真实落地与新角色。", u: "https://www.xiaoyuzhoufm.com/episode/6466bc82b8da9fc916700089" },
+  { r: "vertical", f: "community", v: "200", tag: "垂直 · 3D 社区", t: "CLO-SET CONNECT 3D 时尚创作者网络", d: "全球 3D 服装创作者与自由版师交易数字服装资产与寻找需求的直接平台。", u: "https://connect.clo-set.com/" },
+  { r: "vertical", f: "podcast", v: "exa", tag: "垂直 · 全球播客", t: "The Interline Podcast（3D 数字产品创建 DPC）", d: "全球服装科技与 3D 数字样衣行业权威垂直播客。", u: "https://www.theinterline.com/2025/10/23/podcast-championing-dpc-and-digital-education-with-christian-l-harris/" },
+  { r: "vertical", f: "podcast", v: "exa", tag: "垂直 · 访谈", t: "Kitty Yeung：从 UGC 到按需服装制造", d: "物理学家跨界打通创作者设计与按需小单服装制造的真实案例。", u: "https://www.buzzsprout.com/2457523/episodes/18535767-from-ugc-to-on-demand-manufacturing-a-holistic-approach-with-kitty-yeung" },
+  { r: "vertical", f: "podcast", v: "exa", tag: "垂直 · 访谈", t: "Sharon Lim（Browzwear）：构建千万级 3D 服装软件", d: "3D 服装软件联合创始人复盘这个细分赛道的天花板与个人低谷。", u: "https://www.buzzsprout.com/2426583/episodes/16379638-how-failure-and-rest-built-an-8-figure-3d-fashion-company-sharon-lim-chairwoman-of-browzwear" }
+];
+
+const TRACKS = [
+  { id: "A", label: "A. 轻量 3D/纸样 CLI 演示" },
+  { id: "B", label: "B. pi-* 英文开源名片" },
+  { id: "C", label: "C. 服装工厂 AI 踩坑实录" },
+  { id: "D", label: "D. 外部 2h 付费诊断" },
+  { id: "E", label: "E. 跑道测算+三版原型" }
+];
+
+const DAYS = [
+  { day: "Day 1", title: "打破「只有上班一条路」的默认脚本", note: "把成功从单一升职加薪里解绑，先承认自己有权利按自己的节奏过日子。", links: [{ l: "读 The Pathless Path", u: "https://pathlesspath.com/" }, { l: "听《无人知晓》", u: "https://www.xiaoyuzhoufm.com/podcast/611719d3cb0b82e1df0ad29e" }] },
+  { day: "Day 2", title: "看清中国不上班与独立开发的真实账本", note: "既看跑通的人，也看迷茫的人，不喝鸡汤，只算真实财务与心态成本。", links: [{ l: "读 Hawstein《五年》", u: "https://hawstein.com/2023/07/12/five-years-of-an-indie-hacker/" }, { l: "读 July《GAP 2年后》", u: "https://julytao.com/posts/lost/" }] },
+  { day: "Day 3", title: "探索 AI 时代「小而美工具 + 一人公司」模型", note: "对标你已有的轻量 3D CLI 与 pi-* Agent 工具，看个人如何卖垂直微产品。", links: [{ l: "听《十字路口×硬地骇客》", u: "https://www.xiaoyuzhoufm.com/episode/666e4326c26e396a360f1314" }, { l: "逛 Simon Willison 博客", u: "https://simonwillison.net/" }] },
+  { day: "Day 4", title: "对比「海外远程全职」vs「全职自由职业」", note: "如果你想要明确下班边界而非 24 小时操心找客户，海外远程可能是更优解。", links: [{ l: "读 少数派海外远程长文", u: "https://sspai.com/post/73284" }, { l: "读 严俊羿《三年记》", u: "https://yanjunyi.com/blog/posts/freelance-3-years" }] },
+  { day: "Day 5", title: "看见完全跳出写代码的另一种人生模型", note: "从会员制独立出版、手艺创意到收购传统小生意，大幅拉宽人生坐标系。", links: [{ l: "读 Craig Mod 访谈", u: "https://tim.blog/2025/03/29/craig-mod-transcript/" }, { l: "听《职业离想》", u: "https://www.xiaoyuzhoufm.com/podcast/649ceed2ceefd45a5d280d64" }] },
+  { day: "Day 6", title: "审视「服装 × 3D × AI」的全球独立机会", note: "检查你的稀缺垂直资产在海外 3D 时尚创作者与小单快反市场里的真实需求。", links: [{ l: "逛 CLO-SET CONNECT", u: "https://connect.clo-set.com/" }, { l: "听 扩博智聊 AI×时尚", u: "https://www.xiaoyuzhoufm.com/episode/6466bc82b8da9fc916700089" }] },
+  { day: "Day 7", title: "画出你的 3 份五年 Odyssey 原型并选定 1 条支线", note: "不做辞职豪赌，选定 1 条最让你兴奋且零不可逆风险的 60 天实验立刻启动。", links: [{ l: "看 Designing Your Life", u: "https://designingyour.life/" }, { l: "读 Paul Graham 长文", u: "https://www.paulgraham.com/greatwork.html" }] }
+];
+
+const STORE_KEY = "life_career_atlas_2026_v1";
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (_) {}
+  return { favs: [], tracks: ["A", "E"], days: [], save: 30, burn: 1.2, side: 0.5 };
+}
+let state = loadState();
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) {}
+}
+
+let activeModel = 2;
+let activeTableCat = "all";
+let activeFilter = "all";
+let searchTerm = "";
+
+function switchTab(tab) {
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === `panel-${tab}`));
+}
+document.getElementById("navBar").addEventListener("click", e => {
+  const btn = e.target.closest(".nav-btn");
+  if (btn) switchTab(btn.dataset.tab);
+});
+
+function renderMatrix() {
+  const svg = document.getElementById("matrixSvg");
+  const W = 680, H = 350;
+  const pad = { l: 52, r: 24, t: 36, b: 40 };
+  const pw = W - pad.l - pad.r;
+  const ph = H - pad.t - pad.b;
+  const sx = v => pad.l + ((v - 1) / 9) * pw;
+  const sy = v => pad.t + (1 - (v - 1) / 9) * ph;
+  const mx = sx(5.5), my = sy(5.5);
+
+  let html = "";
+  html += `<text x="${pad.l + 4}" y="20" font-size="11" fill="var(--muted-foreground,#71717a)">↖ 主线深耕区（高复用 · 绑定组织）</text>`;
+  html += `<text x="${pad.l + pw - 4}" y="20" text-anchor="end" font-size="11" font-weight="600" fill="var(--info,#2563eb)">↗ 核心复利区（高复用 · 高自主）</text>`;
+  html += `<rect x="${mx}" y="${pad.t}" width="${pad.l + pw - mx}" height="${my - pad.t}" fill="var(--accent-surface,rgba(37,99,235,0.06))" rx="4" />`;
+  html += `<rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="none" stroke="var(--border,#e4e4e7)" rx="4" />`;
+  html += `<line x1="${mx}" y1="${pad.t}" x2="${mx}" y2="${pad.t + ph}" stroke="var(--border,#d4d4d8)" stroke-dasharray="4 4" />`;
+  html += `<line x1="${pad.l}" y1="${my}" x2="${pad.l + pw}" y2="${my}" stroke="var(--border,#d4d4d8)" stroke-dasharray="4 4" />`;
+  html += `<text x="${pad.l + 10}" y="${pad.t + ph - 10}" font-size="11" fill="var(--muted-foreground,#71717a)">↙ 跨界与影响区（低复用 · 实业/公共）</text>`;
+  html += `<text x="${pad.l + pw - 10}" y="${pad.t + ph - 10}" text-anchor="end" font-size="11" fill="var(--muted-foreground,#71717a)">↘ 生活重构区（低绑定 · 高自由）</text>`;
+  html += `<text x="${pad.l + pw / 2}" y="${H - 10}" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground,#52525b)">时间与地点自主权（低 → 高）</text>`;
+  html += `<text x="16" y="${pad.t + ph / 2}" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground,#52525b)" transform="rotate(-90 16 ${pad.t + ph / 2})">现有底牌复用度（低 → 高）</text>`;
+
+  const offsets = {
+    1: [15, 4, "start"], 2: [-15, 4, "end"], 3: [-15, 4, "end"], 4: [-15, 4, "end"],
+    5: [-15, 4, "end"], 6: [-15, 4, "end"], 7: [-15, 4, "end"], 8: [-15, 4, "end"],
+    9: [-15, 4, "end"], 10: [15, 4, "start"], 11: [-15, 4, "end"], 12: [-15, 4, "end"]
+  };
+
+  for (const m of MODELS) {
+    const cx = sx(m.x), cy = sy(m.y);
+    const [dx, dy, anchor] = offsets[m.id];
+    const act = m.id === activeModel;
+    html += `
+      <g class="node-g ${act ? "active" : ""}" data-id="${m.id}">
+        <circle class="halo" cx="${cx}" cy="${cy}" r="17" fill="${m.color}" />
+        <circle class="core" cx="${cx}" cy="${cy}" r="10.5" fill="${m.color}" />
+        <text x="${cx}" y="${cy + 3.8}" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">${m.id}</text>
+        <text x="${cx + dx}" y="${cy + dy}" text-anchor="${anchor}" font-size="11" font-weight="${act ? "700" : "500"}" fill="var(--foreground,#18181b)">${m.short}</text>
+      </g>`;
+  }
+  svg.innerHTML = html;
+  svg.querySelectorAll(".node-g").forEach(g => {
+    g.addEventListener("click", () => {
+      activeModel = Number(g.dataset.id);
+      renderMatrix(); renderModelPills(); renderInspector();
+    });
+  });
+}
+
+function renderModelPills() {
+  const el = document.getElementById("modelPills");
+  el.innerHTML = MODELS.map(m =>
+    `<button class="pill-btn ${m.id === activeModel ? "active" : ""}" data-id="${m.id}">${m.id}. ${m.short}</button>`
+  ).join("");
+  el.querySelectorAll(".pill-btn").forEach(b => {
+    b.addEventListener("click", () => {
+      activeModel = Number(b.dataset.id);
+      renderMatrix(); renderModelPills(); renderInspector();
+    });
+  });
+}
+
+function renderInspector() {
+  const m = MODELS.find(x => x.id === activeModel);
+  const labels = ["时间自主权", "底牌复用度", "现金流稳定", "低门槛起步"];
+  document.getElementById("modelInspector").innerHTML = `
+    <div class="ins-head"><h3 class="ins-title">${m.name}</h3></div>
+    <div class="meters">
+      ${m.scores.map((s, i) => `
+        <div class="meter">
+          <div class="meter-top"><span>${labels[i]}</span><span class="meter-val">${s.toFixed(1)}</span></div>
+          <div class="track"><div class="fill" style="width:${s * 10}%;background:${m.color}"></div></div>
+        </div>`).join("")}
+    </div>
+    <div class="ins-grid">
+      <div class="mini"><div class="mini-k">核心机制</div><div class="mini-v">${m.mech}</div></div>
+      <div class="mini"><div class="mini-k">真实代价（反面）</div><div class="mini-v">${m.cost}</div></div>
+      <div class="mini"><div class="mini-k">全球 vs 中国代表</div><div class="mini-v">${m.samples}</div></div>
+      <div class="mini"><div class="mini-k">60 天最小可撤销验证</div><div class="mini-v">${m.exp}</div></div>
+    </div>
+    <div class="chips">
+      <span class="chip-lbl">实测可点入口：</span>
+      ${m.links.map(k => `<a class="chip" href="${k.u}" target="_blank" rel="noopener">↗ ${k.l}</a>`).join("")}
+    </div>`;
+}
+
+// Tab 2: Full comparison table
+function renderTable() {
+  const cats = [
+    { id: "all", label: "全部 12 种" },
+    { id: "tool", label: "工具 / 媒体 / 研究" },
+    { id: "portfolio", label: "组合 / 远程 / 会员制" },
+    { id: "industry", label: "产业深耕 / 分时顾问" },
+    { id: "pivot", label: "实体 / 收购 / 重构生活" }
+  ];
+  const fEl = document.getElementById("tableFilters");
+  fEl.innerHTML = cats.map(c =>
+    `<button class="pill-btn ${c.id === activeTableCat ? "active" : ""}" data-cat="${c.id}">${c.label}</button>`
+  ).join("");
+  fEl.querySelectorAll(".pill-btn").forEach(b => {
+    b.addEventListener("click", () => { activeTableCat = b.dataset.cat; renderTable(); });
+  });
+
+  const rows = activeTableCat === "all" ? MODELS : MODELS.filter(m => m.cat === activeTableCat);
+  const tb = document.getElementById("cmpTbody");
+  tb.innerHTML = rows.map(m => `
+    <tr>
+      <td><span class="mono-badge">${m.id}</span></td>
+      <td><strong>${m.short}</strong></td>
+      <td>${m.mech}</td>
+      <td>${m.cost}</td>
+      <td>${m.samples}</td>
+      <td><span class="mono-badge">${m.x.toFixed(1)} / ${m.y.toFixed(1)}</span></td>
+      <td><button class="row-jump" data-jump="${m.id}" type="button">象限详情</button></td>
+    </tr>`).join("");
+  tb.querySelectorAll(".row-jump").forEach(b => {
+    b.addEventListener("click", () => {
+      activeModel = Number(b.dataset.jump);
+      renderMatrix(); renderModelPills(); renderInspector();
+      switchTab("overview");
+    });
+  });
+}
+
+// Tab 3: Track checks & Runway calculator
+function renderTrackChecks() {
+  const el = document.getElementById("trackChecks");
+  el.innerHTML = TRACKS.map(t => {
+    const checked = state.tracks.includes(t.id);
+    return `<label class="chk-pill"><input type="checkbox" data-tid="${t.id}" ${checked ? "checked" : ""} />${t.label}</label>`;
+  }).join("");
+  el.querySelectorAll("input").forEach(inp => {
+    inp.addEventListener("change", () => {
+      const id = inp.dataset.tid;
+      state.tracks = inp.checked ? [...new Set([...state.tracks, id])] : state.tracks.filter(x => x !== id);
+      saveState();
+    });
+  });
+}
+
+function updateCalc() {
+  const save = Number(document.getElementById("inpSave").value);
+  const burn = Number(document.getElementById("inpBurn").value);
+  const side = Number(document.getElementById("inpSide").value);
+  state.save = save; state.burn = burn; state.side = side;
+  saveState();
+
+  document.getElementById("valSave").textContent = `${save} 万`;
+  document.getElementById("valBurn").textContent = `${burn.toFixed(1)} 万/月`;
+  document.getElementById("valSide").textContent = `${side.toFixed(1)} 万/月`;
+
+  const pureMonths = save / burn;
+  const netBurn = burn - side;
+  const target18 = burn * 18;
+  const diff = save - target18;
+
+  document.getElementById("outPure").textContent = `${pureMonths.toFixed(1)} 月`;
+  document.getElementById("outNet").textContent = netBurn <= 0 ? "∞ 自给" : `${(save / netBurn).toFixed(1)} 月`;
+  document.getElementById("outTarget").textContent = `${target18.toFixed(1)} 万`;
+
+  const st = document.getElementById("outStatus");
+  const gp = document.getElementById("outGap");
+  if (netBurn <= 0 || diff >= 0) {
+    st.textContent = netBurn <= 0 ? "正向现金流" : "已达标";
+    st.style.color = "var(--success, #10b981)";
+    gp.textContent = diff >= 0 ? `高于 18 月底线 +${diff.toFixed(1)} 万` : `副线已覆盖全部日常开销`;
+  } else {
+    st.textContent = "尚有缺口";
+    st.style.color = "var(--warning, #f59e0b)";
+    gp.textContent = `距 18 月底线差 ${Math.abs(diff).toFixed(1)} 万`;
+  }
+}
+
+["inpSave", "inpBurn", "inpSide"].forEach(id => {
+  document.getElementById(id).addEventListener("input", updateCalc);
+});
+
+// Tab 4: Distribution SVG + Resource Atlas
+function renderDistSvg() {
+  const total = RESOURCES.length;
+  const counts = [
+    { label: "中国 · 小宇宙播客", n: RESOURCES.filter(x => x.r === "china" && x.f === "podcast").length, c: "var(--chart-1,#2563eb)" },
+    { label: "全球 · 博客与社区", n: RESOURCES.filter(x => x.r === "global" && x.f !== "podcast").length, c: "var(--chart-2,#10b981)" },
+    { label: "中国 · 博客与社区", n: RESOURCES.filter(x => x.r === "china" && x.f !== "podcast").length, c: "var(--chart-3,#f59e0b)" },
+    { label: "全球 · 深度播客", n: RESOURCES.filter(x => x.r === "global" && x.f === "podcast").length, c: "var(--chart-4,#8b5cf6)" },
+    { label: "垂直 · 服装科技×AI", n: RESOURCES.filter(x => x.r === "vertical").length, c: "var(--chart-5,#ec4899)" }
+  ];
+  const maxN = Math.max(...counts.map(x => x.n));
+  document.getElementById("distSvg").innerHTML = counts.map((row, idx) => {
+    const y = 18 + idx * 26;
+    const w = Math.max(18, Math.round((row.n / maxN) * 390));
+    const pct = ((row.n / total) * 100).toFixed(1);
+    return `
+      <text x="0" y="${y}" font-size="11.5" fill="var(--muted-foreground,#71717a)">${row.label} (${row.n})</text>
+      <rect x="165" y="${y - 11}" width="${w}" height="14" rx="4" fill="${row.c}" />
+      <text x="${173 + w}" y="${y}" font-size="11" font-family="var(--font-mono,monospace)" fill="var(--foreground,#18181b)">${pct}%</text>`;
+  }).join("");
+}
+
+function renderRegionTabs() {
+  const n200 = RESOURCES.filter(x => x.v === "200").length;
+  const nG = RESOURCES.filter(x => x.r === "global").length;
+  const nC = RESOURCES.filter(x => x.r === "china").length;
+  const nV = RESOURCES.filter(x => x.r === "vertical").length;
+  const nP = RESOURCES.filter(x => x.f === "podcast").length;
+  const nB = RESOURCES.filter(x => x.f === "blog").length;
+  const nFav = state.favs.length;
+
+  const tabs = [
+    { id: "all", label: `全部 (${RESOURCES.length})` },
+    { id: "200", label: `HTTP 200 直通 (${n200})` },
+    { id: "global", label: `全球 (${nG})` },
+    { id: "china", label: `中国 (${nC})` },
+    { id: "vertical", label: `服装×AI (${nV})` },
+    { id: "podcast", label: `播客 (${nP})` },
+    { id: "blog", label: `博客长文 (${nB})` },
+    { id: "fav", label: `★ 收藏 (${nFav})` }
+  ];
+  const el = document.getElementById("regionTabs");
+  el.innerHTML = tabs.map(t =>
+    `<button class="pill-btn ${t.id === activeFilter ? "active" : ""}" data-f="${t.id}">${t.label}</button>`
+  ).join("");
+  el.querySelectorAll(".pill-btn").forEach(b => {
+    b.addEventListener("click", () => { activeFilter = b.dataset.f; renderRegionTabs(); renderResources(); });
+  });
+}
+
+function renderResources() {
+  const q = searchTerm.trim().toLowerCase();
+  const list = RESOURCES.filter(x => {
+    const matchF =
+      activeFilter === "all" ? true :
+      activeFilter === "200" ? x.v === "200" :
+      activeFilter === "fav" ? state.favs.includes(x.u) :
+      (activeFilter === "podcast" || activeFilter === "blog") ? x.f === activeFilter :
+      x.r === activeFilter;
+    const matchQ = !q || (x.t + " " + x.d + " " + x.tag).toLowerCase().includes(q);
+    return matchF && matchQ;
+  });
+  document.getElementById("resCount").textContent = String(list.length);
+  document.getElementById("resTotal").textContent = String(RESOURCES.length);
+  document.getElementById("favCount").textContent = String(state.favs.length);
+  document.getElementById("kpiTotal").textContent = `${RESOURCES.length} 条`;
+
+  const grid = document.getElementById("resGrid");
+  grid.innerHTML = list.map(x => {
+    const starred = state.favs.includes(x.u);
+    const vBadge = x.v === "exa" ? `<span class="res-tag exa" title="Exa实时索引有效，本机CLI受Cloudflare/TLS拦截，浏览器可访问">Exa核验</span>` : "";
+    return `
+      <div class="res-card">
+        <div class="res-top">
+          <a class="res-title" href="${x.u}" target="_blank" rel="noopener">↗ ${x.t}</a>
+          <div class="res-meta">
+            ${vBadge}
+            <span class="res-tag">${x.tag}</span>
+            <button class="star-btn ${starred ? "on" : ""}" data-u="${x.u}" type="button" aria-label="收藏">${starred ? "★" : "☆"}</button>
+          </div>
+        </div>
+        <p class="res-desc">${x.d}</p>
+      </div>`;
+  }).join("") || `<p class="sec-sub">没有匹配结果，请换一个关键词或切换筛选标签。</p>`;
+
+  grid.querySelectorAll(".star-btn").forEach(b => {
+    b.addEventListener("click", () => {
+      const u = b.dataset.u;
+      state.favs = state.favs.includes(u) ? state.favs.filter(x => x !== u) : [...state.favs, u];
+      saveState();
+      renderRegionTabs();
+      renderResources();
+    });
+  });
+}
+
+document.getElementById("searchInput").addEventListener("input", e => {
+  searchTerm = e.target.value;
+  renderResources();
+});
+
+document.getElementById("copyFavBtn").addEventListener("click", async () => {
+  const picked = state.favs.length
+    ? RESOURCES.filter(x => state.favs.includes(x.u))
+    : RESOURCES.slice(0, 8);
+  const text = picked.map(x => `- ${x.t}: ${x.u}`).join("\n");
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      const btn = document.getElementById("copyFavBtn");
+      btn.textContent = `已复制 ${picked.length} 条`;
+      setTimeout(() => { btn.textContent = "复制收藏清单"; }, 1800);
+      return;
+    }
+  } catch (_) {}
+  const fb = document.getElementById("copyFallback");
+  const ta = document.getElementById("copyText");
+  ta.value = text;
+  fb.classList.add("show");
+  ta.focus();
+  ta.select();
+});
+
+// Tab 5: 7-Day Starter Track & Snapshot Export
+function renderDays() {
+  const doneCount = state.days.length;
+  const pct = Math.round((doneCount / DAYS.length) * 100);
+  document.getElementById("dayDone").textContent = String(doneCount);
+  document.getElementById("dayPct").textContent = `${pct}%`;
+  document.getElementById("dayProg").style.width = `${pct}%`;
+
+  const el = document.getElementById("dayList");
+  el.innerHTML = DAYS.map(d => {
+    const done = state.days.includes(d.day);
+    return `
+      <div class="day-row ${done ? "done" : ""}">
+        <label class="day-chk"><input type="checkbox" data-d="${d.day}" ${done ? "checked" : ""} />${d.day}</label>
+        <div>
+          <h3 class="day-title">${d.title}</h3>
+          <p class="day-note">${d.note}</p>
+          <div class="chips">${d.links.map(k => `<a class="chip" href="${k.u}" target="_blank" rel="noopener">↗ ${k.l}</a>`).join("")}</div>
+        </div>
+      </div>`;
+  }).join("");
+
+  el.querySelectorAll("input").forEach(inp => {
+    inp.addEventListener("change", () => {
+      const d = inp.dataset.d;
+      state.days = inp.checked ? [...new Set([...state.days, d])] : state.days.filter(x => x !== d);
+      saveState();
+      renderDays();
+    });
+  });
+}
+
+document.getElementById("exportBtn").addEventListener("click", () => {
+  const payload = {
+    exportedAt: new Date().toISOString(),
+    selectedModel: MODELS.find(m => m.id === activeModel)?.name,
+    active60DayTracks: state.tracks,
+    runwayParamsWan: { savings: state.save, monthlyBurn: state.burn, sideIncome: state.side },
+    completedStarterDays: state.days,
+    bookmarkedResources: RESOURCES.filter(x => state.favs.includes(x.u)).map(x => ({ title: x.t, url: x.u }))
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "life-career-snapshot-2026.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+
+// Init values
+document.getElementById("inpSave").value = String(state.save);
+document.getElementById("inpBurn").value = String(state.burn);
+document.getElementById("inpSide").value = String(state.side);
+
+renderMatrix();
+renderModelPills();
+renderInspector();
+renderTable();
+renderTrackChecks();
+updateCalc();
+renderDistSvg();
+renderRegionTabs();
+renderResources();
+renderDays();
+</script>
+</body>
+</html>
